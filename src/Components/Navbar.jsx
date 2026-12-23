@@ -1,78 +1,35 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-
+import { Menu, X, ArrowRight } from "lucide-react";
 import { navLinks } from "../Data/Data";
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const link = ({ isActive }) =>
+    `py-2 font-medium hover:underline ${isActive ? "text-brand underline underline-offset-8" : "text-ink"}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090b]/90 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
-        {/* Logo */}
-        <Link to="/" className="font-heading text-2xl font-bold tracking-tight">
-          Your<span className="text-red-500">Brand.</span>
+    <header className="sticky top-0 z-50 bg-brand p-3" onKeyDown={(e) => e.key === "Escape" && close()}>
+      <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-2xl bg-mist px-5 py-3">
+        <Link to="/" onClick={close} className="flex items-center gap-2 text-lg font-extrabold text-ink">
+          <span aria-hidden="true" className="rounded-lg bg-brand px-2 text-white">AA</span>
+          DOUBLE AA STACK
         </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link, index) => (
-            <NavLink
-              key={link.id}
-              to={link.path}
-              end={link.path === "/"}
-              className={({ isActive }) =>
-                `text-sm transition ${
-                  isActive ? "text-red-500" : "text-zinc-400 hover:text-white"
-                }`
-              }
-            >
-              {link.label}
+        <button onClick={() => setOpen(!open)} className="rounded-lg p-2 text-ink lg:hidden" aria-label="Menu" aria-expanded={open} aria-controls="menu">
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+        <div id="menu" className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-8`}>
+          {navLinks.map((item) => (
+            <NavLink key={item.id} to={item.path} end={item.path === "/"} onClick={close} className={link}>
+              {item.label}
             </NavLink>
           ))}
+          <Link to="/contact" onClick={close} className="flex w-fit items-center gap-2 rounded-lg border-2 border-ink bg-brand px-5 py-2 font-bold text-white">
+            Let’s Talk <ArrowRight size={17} />
+          </Link>
         </div>
-
-        {/* Desktop CTA */}
-        <Link
-          to="/contact"
-          className="hidden items-center gap-2 rounded-full bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-600 md:flex"
-        >
-          Let's Talk
-          <ArrowUpRight size={17} />
-        </Link>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-white md:hidden"
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
       </nav>
-
-      {/* Mobile Navigation */}
-      {menuOpen && (
-        <div className="border-t border-white/10 bg-[#09090b] px-5 py-5 md:hidden">
-          <div className="flex flex-col gap-5">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                end={link.path === "/"}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `text-sm ${isActive ? "text-red-500" : "text-zinc-300"}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
   );
 }

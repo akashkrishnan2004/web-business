@@ -7,18 +7,18 @@ import { navLinks } from "../Data/Data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#09090b]">
+    <footer className="border-t border-white/10 bg-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block">
               <h2 className="font-heading text-2xl font-bold text-white">
-                Your<span className="text-red-500">Brand.</span>
+                DOUBLE AA STACK
               </h2>
             </Link>
 
-            <p className="mt-4 max-w-xs text-sm leading-7 text-zinc-400">
+            <p className="mt-4 max-w-xs text-sm leading-7 text-zinc-300">
               We create modern digital experiences through creative design and
               reliable web development.
             </p>
@@ -37,8 +37,8 @@ export default function Footer() {
                   className={({ isActive }) =>
                     `text-sm transition ${
                       isActive
-                        ? "text-red-500"
-                        : "text-zinc-400 hover:text-white"
+                        ? "text-white"
+                        : "text-zinc-300 hover:text-white"
                     }`
                   }
                 >
@@ -52,24 +52,24 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-white">Our Services</h3>
 
-            <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-400">
+            <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-300">
               <Link
                 to="/services"
-                className="w-fit transition hover:text-red-500"
+                className="w-fit transition hover:text-white"
               >
                 College Projects
               </Link>
 
               <Link
                 to="/services"
-                className="w-fit transition hover:text-red-500"
+                className="w-fit transition hover:text-white"
               >
                 Portfolio Websites
               </Link>
 
               <Link
                 to="/services"
-                className="w-fit transition hover:text-red-500"
+                className="w-fit transition hover:text-white"
               >
                 Business Websites
               </Link>
@@ -80,7 +80,7 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-white">Connect With Us</h3>
 
-            <p className="mt-4 text-sm leading-7 text-zinc-400">
+            <p className="mt-4 text-sm leading-7 text-zinc-300">
               Have an idea or a project in mind? Let's connect and create
               something amazing.
             </p>
@@ -91,7 +91,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="rounded-full border border-white/10 p-3 text-zinc-400 transition hover:border-red-500 hover:text-red-500"
+                className="rounded-full border border-white/10 p-3 text-zinc-300 transition hover:border-white hover:text-white"
               >
                 <FaInstagram size={19} />
               </a>
@@ -101,7 +101,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="rounded-full border border-white/10 p-3 text-zinc-400 transition hover:border-red-500 hover:text-red-500"
+                className="rounded-full border border-white/10 p-3 text-zinc-300 transition hover:border-white hover:text-white"
               >
                 <FaGithub size={19} />
               </a>
@@ -109,7 +109,7 @@ export default function Footer() {
               <a
                 href="mailto:yourbusiness@email.com"
                 aria-label="Email"
-                className="rounded-full border border-white/10 p-3 text-zinc-400 transition hover:border-red-500 hover:text-red-500"
+                className="rounded-full border border-white/10 p-3 text-zinc-300 transition hover:border-white hover:text-white"
               >
                 <Mail size={19} />
               </a>
@@ -117,7 +117,7 @@ export default function Footer() {
 
             <Link
               to="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-red-500 transition hover:text-red-400"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-white"
             >
               Start a Project
               <ArrowUpRight size={16} />
@@ -126,8 +126,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Footer */}
-        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-7 text-xs text-zinc-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} YourBrand. All rights reserved.</p>
+        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-7 text-xs text-zinc-400 sm:flex-row">
+          <p>© {new Date().getFullYear()} DOUBLE AA STACK. All rights reserved.</p>
 
           <p>Designed with creativity. Developed with passion.</p>
         </div>
