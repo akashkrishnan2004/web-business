@@ -8,7 +8,6 @@ import {
   Palette,
   Rocket,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
 
 import { services } from "../Data/service";
@@ -16,167 +15,42 @@ import { projects } from "../Data/project";
 
 import ServiceCard from "../Components/ServiceCard";
 import ProjectCard from "../Components/ProjectCard";
-import { technologies } from "../Data/Data";
 
 export default function Home() {
   return (
     <main className="overflow-hidden">
       {/* HERO SECTION */}
-      <section className="relative flex min-h-[85vh] items-center">
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-red-500/10 blur-[120px]" />
-        <div className="pointer-events-none absolute right-0 top-40 h-80 w-80 rounded-full bg-red-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 px-5 py-24 lg:grid-cols-2 lg:px-8">
-          {/* Hero Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-red-500/20 bg-red-500/10 px-4 py-2 text-sm text-red-400">
-              <Sparkles size={16} />
-              Creative Web Development Studio
-            </div>
-
-            <h1 className="font-heading text-5xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
-              We Build
-              <span className="block text-red-500">Digital</span>
-              Experiences.
-            </h1>
-
-            <p className="mt-7 max-w-lg text-base leading-8 text-zinc-400 sm:text-lg">
-              From college projects to professional portfolios and business
-              websites, we turn your ideas into modern digital experiences.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-red-500 px-7 py-4 text-sm font-semibold text-white transition hover:bg-red-600"
-              >
-                Start a Project
-                <ArrowUpRight size={18} />
-              </Link>
-
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-red-500 hover:text-red-500"
-              >
-                Explore Our Work
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-
-            {/* Technologies */}
-            <div className="mt-14">
-              <p className="text-xs font-medium uppercase tracking-[3px] text-zinc-500">
-                Technologies We Work With
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                {technologies.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-white/10 bg-white/3 px-4 py-2 text-xs text-zinc-400"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Hero Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="relative rounded-3xl border border-white/10 bg-[#111113] p-5 shadow-2xl shadow-red-500/5 sm:p-8">
-              <div className="flex items-center gap-2 border-b border-white/10 pb-5">
-                <span className="h-3 w-3 rounded-full bg-red-500" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500" />
-                <span className="h-3 w-3 rounded-full bg-green-500" />
-
-                <span className="ml-auto text-xs text-zinc-500">
-                  creative-studio.jsx
-                </span>
-              </div>
-
-              <div className="py-10">
-                <p className="text-sm text-red-400">
-                  // Your vision, our creativity
-                </p>
-
-                <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
-                  Turning Ideas Into
-                  <span className="block text-red-500">Reality.</span>
-                </h2>
-
-                <p className="mt-5 text-sm leading-7 text-zinc-400">
-                  Beautiful designs. Powerful development. Experiences that make
-                  a difference.
-                </p>
-
-                <div className="mt-10 grid grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-white/10 bg-white/3 p-5">
-                    <Code2 className="text-red-500" size={25} />
-                    <h3 className="mt-4 font-semibold text-white">
-                      Development
-                    </h3>
-                    <p className="mt-2 text-xs text-zinc-500">
-                      Clean & modern code
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-white/10 bg-white/3 p-5">
-                    <Palette className="text-red-500" size={25} />
-                    <h3 className="mt-4 font-semibold text-white">
-                      Creative Design
-                    </h3>
-                    <p className="mt-2 text-xs text-zinc-500">
-                      Unique experiences
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Element */}
-            <div className="absolute -bottom-6 -right-3 hidden items-center gap-3 rounded-2xl border border-white/10 bg-[#18181b] p-4 shadow-xl sm:flex">
-              <div className="rounded-full bg-green-500/10 p-2 text-green-400">
-                <CheckCircle2 size={22} />
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold text-white">
-                  Ideas to Reality
-                </p>
-                <p className="text-xs text-zinc-500">
-                  Let's build something great
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+      <section className="stripes text-white" aria-labelledby="hero-title">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+          <Link to="/services" className="inline-flex -rotate-2 flex-wrap items-center gap-3 rounded-full border-2 border-ink bg-mist py-1.5 pl-1.5 pr-5 font-bold text-ink shadow-[4px_5px_0_#111827]">
+            <span className="rounded-full bg-ink px-4 py-1 text-sm text-white">Students</span>
+            College projects <ArrowRight size={18} />
+          </Link>
+          <h1 id="hero-title" className="mt-7 max-w-[15ch] text-5xl font-extrabold leading-[1.15] sm:text-6xl lg:text-7xl">
+            The path from your <span className="accent">idea</span> to a <span className="accent">live website.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8"><b>DOUBLE AA STACK</b> turns your ideas into college projects, portfolios and business websites.</p>
+          <div className="mt-9 flex flex-wrap gap-5">
+            <Link to="/about" className="rounded-lg border-2 border-ink bg-white px-7 py-4 font-bold text-ink shadow-[5px_5px_0_#111827]">Learn more about us</Link>
+            <Link to="/contact" className="rounded-lg border-2 border-white bg-brand px-7 py-4 font-bold text-white shadow-[5px_5px_0_rgb(255_255_255/0.4)]">Start a project</Link>
+          </div>
+        </motion.div>
       </section>
 
       {/* SERVICES SECTION */}
-      <section className="bg-[#0e0e10] py-24">
+      <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[3px] text-red-500">
+              <p className="text-sm font-semibold uppercase tracking-[3px] text-brand">
                 What We Do
               </p>
 
-              <h2 className="mt-4 font-heading text-3xl font-bold text-white sm:text-5xl">
+              <h2 className="mt-4 font-heading text-3xl font-bold text-ink sm:text-5xl">
                 Our Services
               </h2>
 
-              <p className="mt-5 max-w-xl leading-8 text-zinc-400">
+              <p className="mt-5 max-w-xl leading-8 text-ink/80">
                 We provide creative and reliable web development solutions
                 designed around your needs.
               </p>
@@ -184,14 +58,14 @@ export default function Home() {
 
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-red-500 hover:text-red-400"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand"
             >
               View All Services
               <ArrowUpRight size={18} />
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid max-w-3xl gap-10">
             {services.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
@@ -203,16 +77,16 @@ export default function Home() {
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[3px] text-red-500">
+            <p className="text-sm font-semibold uppercase tracking-[3px] text-brand">
               Why Choose Us
             </p>
 
-            <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-white sm:text-5xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-ink sm:text-5xl">
               We Don't Just Build Websites.
-              <span className="text-red-500"> We Build Experiences.</span>
+              <span className="text-brand"> We Build Experiences.</span>
             </h2>
 
-            <p className="mt-6 leading-8 text-zinc-400">
+            <p className="mt-6 leading-8 text-ink/80">
               Every project deserves attention to detail. We focus on
               understanding your requirements and creating websites that combine
               modern design, performance and functionality.
@@ -220,7 +94,7 @@ export default function Home() {
 
             <Link
               to="/about"
-              className="mt-9 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-red-500 hover:text-red-500"
+              className="mt-9 inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
             >
               Know More About Us
               <ArrowUpRight size={18} />
@@ -255,15 +129,15 @@ export default function Home() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-white/10 bg-[#111113] p-7 transition hover:border-red-500/40"
+                  className="rounded-2xl border-3 border-ink bg-white text-ink shadow-[7px_8px_0_#111827] p-7 transition hover:border-brand/40"
                 >
-                  <Icon size={30} className="text-red-500" />
+                  <Icon size={30} className="text-brand" />
 
-                  <h3 className="mt-6 font-heading text-lg font-semibold text-white">
+                  <h3 className="mt-6 font-heading text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-zinc-400">
+                  <p className="mt-3 text-sm leading-7 text-ink/80">
                     {item.description}
                   </p>
                 </div>
@@ -274,26 +148,26 @@ export default function Home() {
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section className="bg-[#0e0e10] py-24">
+      <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[3px] text-red-500">
+              <p className="text-sm font-semibold uppercase tracking-[3px] text-brand">
                 Our Portfolio
               </p>
 
-              <h2 className="mt-4 font-heading text-3xl font-bold text-white sm:text-5xl">
+              <h2 className="mt-4 font-heading text-3xl font-bold text-ink sm:text-5xl">
                 Featured Projects
               </h2>
 
-              <p className="mt-5 max-w-xl leading-8 text-zinc-400">
+              <p className="mt-5 max-w-xl leading-8 text-ink/80">
                 A glimpse of our creativity, ideas and development work.
               </p>
             </div>
 
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-red-500 hover:text-red-400"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand"
             >
               Explore All Projects
               <ArrowUpRight size={18} />
@@ -312,16 +186,16 @@ export default function Home() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mx-auto mb-16 max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[3px] text-red-500">
+            <p className="text-sm font-semibold uppercase tracking-[3px] text-brand">
               How We Work
             </p>
 
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-5xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-ink sm:text-5xl">
               Simple Process.
-              <span className="text-red-500"> Great Results.</span>
+              <span className="text-brand"> Great Results.</span>
             </h2>
 
-            <p className="mt-5 leading-8 text-zinc-400">
+            <p className="mt-5 leading-8 text-ink/80">
               From your first idea to the final launch, we keep the process
               simple and transparent.
             </p>
@@ -352,17 +226,17 @@ export default function Home() {
             ].map((step) => (
               <div
                 key={step.number}
-                className="border-l-2 border-red-500/40 pl-6"
+                className="border-l-2 border-brand/40 pl-6"
               >
-                <span className="font-heading text-4xl font-bold text-red-500">
+                <span className="font-heading text-4xl font-bold text-brand">
                   {step.number}
                 </span>
 
-                <h3 className="mt-5 text-xl font-semibold text-white">
+                <h3 className="mt-5 text-xl font-semibold text-ink">
                   {step.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-7 text-zinc-400">
+                <p className="mt-4 text-sm leading-7 text-ink/80">
                   {step.description}
                 </p>
               </div>
@@ -373,27 +247,27 @@ export default function Home() {
 
       {/* CONTACT CTA */}
       <section className="px-5 pb-24 lg:px-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-red-500/20 bg-[#171113] px-7 py-20 text-center sm:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-ink stripes text-white px-7 py-20 text-center sm:px-12">
           <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-red-500/20 blur-[100px]" />
 
           <div className="relative">
-            <p className="text-sm font-semibold uppercase tracking-[3px] text-red-500">
+            <p className="text-sm font-semibold uppercase tracking-[3px] text-white">
               Have a Project in Mind?
             </p>
 
             <h2 className="mx-auto mt-6 max-w-3xl font-heading text-3xl font-bold leading-tight text-white sm:text-5xl">
               Let's Build Something
-              <span className="text-red-500"> Amazing Together.</span>
+              <span className="accent"> Amazing Together.</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl leading-8 text-zinc-400">
+            <p className="mx-auto mt-6 max-w-xl leading-8 text-white">
               Have an idea? We'd love to hear about it. Let's discuss your
               project and bring your vision to life.
             </p>
 
             <Link
               to="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-red-500 px-8 py-4 text-sm font-semibold text-white transition hover:bg-red-600"
+              className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-semibold text-brand transition hover:bg-mist"
             >
               Let's Talk
               <ArrowUpRight size={18} />
